@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-Bn+W5Kt369bhGO+lPH84ydmZYtaf4bh6G2cPk9cpxL0='; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffb23f">
@@ -11,76 +11,74 @@
   <meta property="og:url" content="https://takutonkatsu.com/cookride/invite/">
   <meta property="og:title" content="クックライド（COOK RIDE!）協力プレイの招待">
   <meta property="og:description" content="アプリで開く招待リンクです">
-  <title>クックライド（COOK RIDE!）協力プレイの招待</title>
+  <title>協力プレイの招待｜クックライド（COOK RIDE!）</title>
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #ffb23f;
-      --card: #fff8ec;
-      --ink: #2b1d14;
-      --muted: #7a6656;
-      --accent: #e8452c;
-      --pending: #d9cfc3;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-      line-height: 1.6;
-      -webkit-text-size-adjust: 100%;
-    }
-    main {
-      width: min(420px, 100%);
-      padding: 32px 24px 28px;
-      border-radius: 28px;
-      background: var(--card);
-      box-shadow: 0 10px 0 rgba(43, 29, 20, .18);
-      text-align: center;
-      animation: pop .35s cubic-bezier(.2, 1.4, .4, 1) both;
-    }
-    .logo {
-      margin: 0;
-      font-size: clamp(1.6rem, 8.6vw, 2.6rem);
-      white-space: nowrap;
-      font-weight: 900;
-      letter-spacing: .02em;
-      line-height: 1.1;
-      color: var(--accent);
-    }
-    .kind { margin: 6px 0 0; font-size: .95rem; font-weight: 800; color: var(--muted); }
-    .message { margin: 22px 0 24px; font-size: 1.15rem; font-weight: 800; }
-    .message span, .again span { display: inline-block; }
-    .store {
-      display: block;
-      padding: 16px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 900;
-      text-decoration: none;
-      transition: transform .08s ease-out;
-    }
-    .store:active { transform: scale(.96); }
-    .store.is-pending { background: var(--pending); color: var(--muted); }
-    .again { margin: 18px 0 0; font-size: .95rem; color: var(--muted); }
-    @keyframes pop { from { transform: scale(.92); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; padding: 28px 16px 36px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 25%, #ffda90, #ffb23f 64%, #fba83c); color: #4a260c; font: 700 16px/1.6 -apple-system, "Hiragino Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+main { width: min(390px, 100%); text-align: center; }
+.logo { display: block; width: min(216px, 70%); height: auto; margin: 0 auto 20px; filter: drop-shadow(0 5px 3px #4a260c42); }
+.card { border-radius: 26px; padding: 24px 20px 22px; background: #fff8ec; box-shadow: 0 7px 0 #73421338, 0 12px 30px #7e3b1c27; }
+h1 { margin: 0; font-size: clamp(1.15rem, 5vw, 1.45rem); line-height: 1.4; }
+.room { margin: 18px 0 22px; padding: 10px 10px 12px; background: #fff0d6; border: 1px solid #e9c694; border-radius: 14px; }
+.room p { margin: 0; font-size: .875rem; }
+.room strong { display: block; padding-left: .12em; font-size: 2.125rem; line-height: 1.25; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.action { display: block; padding: 12px 8px; border-radius: 999px; font-size: 1.0625rem; font-weight: 800; text-decoration: none; }
+.open { border: 2px solid #4a260c; box-shadow: 0 4px 0 #4a260c; background: linear-gradient(#ffe574, #ffc93a); color: #4a260c; }
+.install { margin: 26px 0 7px; font-size: .9rem; }
+.install-link { background: #4a260c; color: #fff8ec; }
+.help { margin: 12px 0 0; font-size: .83rem; color: #654933; }
+[hidden] { display: none !important; }
+.missing { margin: 16px 0 0; font-size: .95rem; }
   </style>
 </head>
 <body>
   <main>
-    <h1 class="logo">クックライド</h1>
-    <p class="kind">協力プレイの招待</p>
-    <p class="message"><span>アプリで開く</span><span>招待リンクです</span></p>
-    <span class="store is-pending" aria-disabled="true">App Store　準備中</span>
-    <p class="again"><span>入れたら</span><span>もう一度</span><span>リンクを</span><span>開いてください</span></p>
+    <img class="logo" src="../layout/img/logo.webp" width="700" height="257" alt="クックライド（COOK RIDE!）">
+    <section class="card" aria-labelledby="heading">
+      <h1 id="heading">協力プレイの招待</h1>
+      <div id="invitation" hidden>
+        <div class="room"><p>ルームコード</p><strong id="room-code"></strong></div>
+        <a class="action open" id="open-app">アプリで開く</a>
+      </div>
+      <p class="missing" id="missing-invitation">招待リンクを開けません。送った人にもう一度リンクを送ってもらってください。</p>
+      <p class="install">アプリをまだ入れていない方へ</p>
+      <!-- 公開後はこのリンク先とボタンの文言を App Store に切り替える。 -->
+      <a class="action install-link" href="/cookride/beta/">βテストの案内を見る</a>
+      <p class="help">アプリを入れたら、届いた招待リンクを<br>もう一度開いてください。</p>
+    </section>
   </main>
+  <script>(function () {
+  "use strict";
+
+  function readCode(hash) {
+    const match = /^#invite=([A-Za-z0-9_-]{71})$/.exec(hash);
+    if (!match) return null;
+
+    const base64 = match[1].replace(/-/g, "+").replace(/_/g, "/") + "=";
+    const payload = atob(base64);
+    if (btoa(payload) !== base64) return null;
+
+    const invite = /^invite-v2\|([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\|([0-9]{6})$/i.exec(payload);
+    if (!invite || !payload.startsWith("invite-v2|") ||
+        invite[1] === "00000000-0000-0000-0000-000000000000") return null;
+    return invite[2];
+  }
+
+  function showInvitation() {
+    const code = readCode(location.hash);
+    document.getElementById("room-code").textContent = code || "";
+    const open = document.getElementById("open-app");
+    if (code) open.href = "cookride://invite/" + location.hash;
+    else open.removeAttribute("href");
+    document.getElementById("invitation").hidden = !code;
+    document.getElementById("missing-invitation").hidden = Boolean(code);
+    document.getElementById("heading").textContent = code
+      ? "協力プレイに招待されました！"
+      : "協力プレイの招待";
+  }
+
+  showInvitation();
+  window.addEventListener("hashchange", showInvitation);
+})();</script>
 </body>
 </html>
