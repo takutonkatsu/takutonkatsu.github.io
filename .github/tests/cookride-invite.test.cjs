@@ -67,10 +67,18 @@ test('missing, tampered and non-numeric invitations have no app button', () => {
 });
 
 test('without the app, the installation guide is a plain link and shares no room code', () => {
-  const install = page.match(/<a class="action beta" href="([^"]+)">([^<]+)<\/a>/);
-  assert.equal(install[1], '/cookride/beta/');
-  assert.equal(install[2], 'βテストの案内を見る');
-  assert.ok(existsSync('cookride/beta/index.html'));
+  const install = page.match(/<a class="action install-link" href="([^"]+)">([^<]+)<\/a>/);
+  const [, href, label] = install;
+  if (href === '/cookride/beta/') {
+    assert.equal(label, 'βテストの案内を見る');
+    assert.ok(existsSync('cookride/beta/index.html'));
+  } else {
+    const store = new URL(href);
+    assert.equal(store.origin, 'https://apps.apple.com');
+    assert.match(store.pathname, /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id[0-9]+$/);
+    assert.equal(store.search + store.hash + store.username + store.password, '');
+    assert.equal(label, 'App Store で入手');
+  }
   assert.match(page, /name="referrer" content="no-referrer"/);
   assert.ok(existsSync('cookride/layout/img/logo.webp'));
 });
