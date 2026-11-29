@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'sha256-LzwEDQQBNvcMqGIGnyLEpUKnDmMGWpWUwSPla/YUmSo='; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'sha256-7TGaEGEh30Bjrk/bDne/m60C3R/6WD9T07OifEAOjas='; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#5aaaf0">
@@ -40,13 +40,10 @@
     /* 盤面：白い枠の中に、床と設備 */
     .frame { position: relative; z-index: 2; margin: clamp(22px, 4.6vw, 36px) auto 0; padding: clamp(6px, 1.4vw, 12px); border-radius: clamp(14px, 3vw, 28px); background: #fff; rotate: -1deg;
       box-shadow: 0 3px 0 rgba(74, 38, 12, .18), 0 20px 40px rgba(30, 20, 60, .38); }
-    .room { position: relative; padding: 5.5% 2.2% 2.2%; border-radius: clamp(9px, 2vw, 18px); background: linear-gradient(#b9c4cf, #8e9aa8 60%, #7c8896); overflow: hidden; }
-    #board { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(9, 1fr); aspect-ratio: 12 / 9; border-radius: 4px;
-      background-color: #c9744d; background-image: conic-gradient(#b8633e 25%, transparent 0 50%, #b8633e 0 75%, transparent 0); background-size: calc(100% / 6) calc(100% / 4.5);
-      box-shadow: inset 0 6px 10px rgba(60, 20, 0, .35); }
-    .cell { position: relative; min-width: 0; min-height: 0; }
-    .cell img { position: absolute; left: -16%; bottom: -8%; width: 132%; max-width: none; height: auto; filter: drop-shadow(0 2px 2px rgba(40, 15, 0, .45)); }
-    .cell.k-p1 img, .cell.k-p2 img { left: -14%; width: 128%; bottom: 2%; }
+    #board { position: relative; isolation: isolate; aspect-ratio: 924 / 656; overflow: hidden;
+      border-radius: clamp(9px, 2vw, 18px); background: #dfe9df url(img/board/room.webp) center / 100% 100% no-repeat; }
+    .wall-opening { position: absolute; inset: 0; width: 100%; }
+    .station { position: absolute; width: calc(100% * 126 / 924); max-width: none; transform: translate(-50%, -70%); }
 
     .card { position: relative; z-index: 2; margin: clamp(22px, 4vw, 32px) auto 0; padding: 14px 14px 16px; border-radius: 22px; background: rgba(255, 248, 236, .95); box-shadow: 0 5px 0 rgba(74, 38, 12, .16); }
     .card h2 { margin: 0 0 8px; font-weight: 900; font-size: 1.05rem; line-height: 1.4; }
@@ -90,7 +87,7 @@
     <h1 class="ribbon"><span>厨房の配置がとどきました！</span></h1>
     <p class="pill when-ok">アプリで開くと、自分の店にコピーできます</p>
 
-    <div class="frame when-ok"><div class="room"><div id="board" role="img"></div></div></div>
+    <div class="frame when-ok"><div id="board" role="img"></div></div>
 
     <div class="msg when-none"><b>アプリで開く、厨房の配置のリンクです。</b>クックライドを入れた端末で、届いたリンクをタップしてください。</div>
     <div class="msg when-broken"><b>この共有配置は読み込めません。</b>リンクが途中で切れているかもしれません。送った人に、もう一度リンクを送ってもらってください。</div>
@@ -131,7 +128,11 @@
     ['counter', '作業台'], ['source', '原料箱'], ['chop', 'まな板'], ['pot', '鍋'], ['pan', 'フライパン'], ['mixer', 'ミキサー'],
     ['fryer', 'フライヤー'], ['oven', 'オーブン'], ['container', '容器'], ['trash', 'ゴミ箱'], ['p1', '1人目'], ['p2', '2人目'],
     ['bike', 'バイク'], ['courier', '配達棚']];
-  var LIST = [3, 4, 5, 6, 7, 8, 2, 1, 9, 10];           // 一覧に出す順（設備 → 原料箱 → 作業台 → 容器 → ゴミ箱）
+  var LIST = [3, 4, 5, 6, 7, 8, 2, 1, 9, 10, 13, 14];
+  // 部屋と設備はゲーム内のモデルを58度の平行投影、42 px/mで撮影したもの。
+  // 画像内の厨房の原点（盤面中央の床）と、1マスの投影幅をそろえる。
+  var ROOM_WIDTH = 924, ROOM_HEIGHT = 656, FLOOR_CENTER_Y = ROOM_HEIGHT / 2 + .55 * 42;
+  var CELL_X = 1.6 * 42, CELL_Y = CELL_X * Math.sin(58 * Math.PI / 180);
   function $(id) { return document.getElementById(id); }
   function crc16(b, n) {
     var c = 0xFFFF, i, k;
@@ -152,7 +153,9 @@
       var e = (b[i] << 8) | b[i + 1], kind = e >> 9, cell = (e >> 2) & 0x7F;
       if (kind === 0 || cell >= W * D) return { state: 'broken' };
       if (kind >= KINDS.length) { newer = true; continue; }
-      items.push({ kind: kind, x: cell % W, z: Math.floor(cell / W) });
+      var direction = e & 3;
+      if ((kind === 11 || kind === 12) && direction !== 0) return { state: 'broken' };
+      items.push({ kind: kind, x: cell % W, z: Math.floor(cell / W), direction: direction });
     }
     return { state: newer ? 'newer' : 'ok', items: items };
   }
@@ -165,10 +168,27 @@
     if (result.state !== 'ok') return;
     var board = $('board'), counts = {}, i;
     var items = result.items.slice().sort(function (a, b) { return (b.z - a.z) || (a.x - b.x); });   // 奥（上）から描く
+    var openings = new Set();
+    for (var mount of items) {
+      if (mount.kind !== 13 && mount.kind !== 14) continue;
+      if (mount.x !== 0 && mount.x !== W - 1 && mount.z !== 0 && mount.z !== D - 1) continue;
+      var cell = mount.x + '-' + mount.z;
+      if (openings.has(cell)) continue;
+      openings.add(cell);
+      var opening = el('img', 'wall-opening');
+      opening.alt = '';
+      opening.width = ROOM_WIDTH; opening.height = ROOM_HEIGHT;
+      opening.src = 'img/board/wall-' + cell + '.webp';
+      board.appendChild(opening);
+    }
     for (i = 0; i < items.length; i++) {
-      var it = items[i], c = el('div', 'cell k-' + KINDS[it.kind][0]);
-      c.style.gridColumn = String(it.x + 1); c.style.gridRow = String(D - it.z);
-      c.appendChild(icon(it.kind)); board.appendChild(c);
+      var it = items[i], sprite = el('img', 'station');
+      sprite.alt = '';
+      sprite.width = 126; sprite.height = 210;
+      sprite.src = 'img/board/' + it.kind + '-' + it.direction + '.webp';
+      sprite.style.left = (50 + (it.x - (W - 1) / 2) * CELL_X / ROOM_WIDTH * 100) + '%';
+      sprite.style.top = ((FLOOR_CENTER_Y - (it.z - (D - 1) / 2) * CELL_Y) / ROOM_HEIGHT * 100) + '%';
+      board.appendChild(sprite);
       counts[it.kind] = (counts[it.kind] || 0) + 1;
     }
     var list = $('list');
