@@ -10,6 +10,8 @@
   <link rel="icon" href="../img/icon.png">
   <link rel="stylesheet" href="page.css">
   <link rel="stylesheet" href="signup.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script defer src="../preview.js"></script>
   <script type="module" src="signup.js"></script>
   <title>βテスター募集｜クックライド（COOK RIDE!）</title>
 </head>
@@ -23,10 +25,10 @@
   <div class="sheet">
     <main>
       <section id="overview" aria-label="募集案内">
-        <video autoplay muted playsinline loop controls poster="poster.jpg" width="480" height="220" aria-label="クックライドの30秒紹介動画（音声なし）">
-          <source src="preview.mp4" type="video/mp4">
-          <a href="preview.mp4">紹介動画を開く</a>
-        </video>
+        <div class="preview" role="img" aria-label="クックライドの紹介映像（音声なし）">
+          <img src="poster.jpg" width="480" height="220" alt="">
+          <video muted playsinline loop preload="metadata" poster="poster.jpg" width="480" height="220" data-src="preview.mp4" aria-hidden="true"></video>
+        </div>
         <p class="intro">料理をつくって、運んで、お店を育てるアクションゲーム。ひとりでじっくり、協力プレイでは分担して営業できます。</p>
         <button class="mail" id="start-application" type="button" hidden>βテストに申し込む</button>
         <noscript><p>申し込みには JavaScript が必要です。ブラウザの設定を確認してから、ページを開き直してください。</p></noscript>

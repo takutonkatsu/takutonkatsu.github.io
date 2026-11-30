@@ -1,0 +1,26 @@
+/* 再生できるまでは動画の上にポスターを重ねる。 */
+.preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.preview img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+
+.preview video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.preview[data-playing] img {
+  visibility: hidden;
+}

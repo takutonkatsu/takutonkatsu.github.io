@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffc43c">
   <meta name="description" content="クックライド（COOK RIDE!）は、動物の料理人になって、注文の料理を作って届ける協力アクションゲームです。ひとりでも、2〜4人の協力でも遊べます。">
@@ -16,6 +16,8 @@
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="font/mplus-rounded-black.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
   <title>クックライド（COOK RIDE!）｜みんなで作って届ける協力料理アクション</title>
   <style>
     @font-face { font-family: "CR Rounded"; font-weight: 900; font-display: swap; src: url(font/mplus-rounded-black.woff) format("woff"); }
@@ -160,7 +162,12 @@
       <p class="bubble" aria-hidden="true">ひとりでも<em>楽しいよ！</em></p>
       <img class="chef" src="img/chef-cat.webp" width="478" height="760" alt="">
       <img class="chef right" src="img/chef-dog.webp" width="484" height="760" alt="">
-      <div class="frame"><video controls playsinline preload="none" poster="img/poster.jpg" width="1280" height="590" aria-label="クックライドの紹介の動画（30秒、音が出ます）"><source src="media/preview.mp4" type="video/mp4"></video></div>
+      <div class="frame">
+        <div class="preview" role="img" aria-label="クックライドの紹介映像（音声なし）">
+          <img src="img/poster.jpg" width="1280" height="590" alt="">
+          <video muted playsinline loop preload="metadata" poster="img/poster.jpg" width="1280" height="590" data-src="media/preview-silent.mp4" aria-hidden="true"></video>
+        </div>
+      </div>
     </div>
   </div>
 </header>
