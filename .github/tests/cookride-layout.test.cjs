@@ -48,11 +48,17 @@ test('スクリプトのハッシュと公開アプリの関連付けが一致�
   const digest = createHash('sha256').update(script).digest('base64');
   assert.ok(page.includes("script-src 'sha256-" + digest + "'"));
   const aasa = JSON.parse(readFileSync('.well-known/apple-app-site-association', 'utf8'));
-  const app = aasa.applinks.details.find(entry => entry.appID === 'VDL978W2MR.com.takutonkatsu.cookride');
-  for (const prefix of ['/cookride', '/CookedOut']) {
-    for (const route of ['invite', 'layout']) {
-      assert.ok(app.paths.includes(prefix + '/' + route + '/'));
-      assert.ok(app.paths.includes(prefix + '/' + route + '/*'));
+  const entries = aasa.applinks.details;
+  const [app, prototype, deviceTest] = ['com.takutonkatsu.cookride', 'com.cookedout.prototype',
+    'com.cookedout.development.devicetest'].map(bundle => entries.find(entry => entry.appID === 'VDL978W2MR.' + bundle));
+  assert.ok(entries.indexOf(app) < entries.indexOf(prototype));
+  assert.ok(entries.indexOf(app) < entries.indexOf(deviceTest));
+  for (const build of [app, deviceTest]) {
+    for (const prefix of ['/cookride', '/CookedOut']) {
+      for (const route of ['invite', 'layout']) {
+        assert.ok(build.paths.includes(prefix + '/' + route + '/'));
+        assert.ok(build.paths.includes(prefix + '/' + route + '/*'));
+      }
     }
   }
 });
