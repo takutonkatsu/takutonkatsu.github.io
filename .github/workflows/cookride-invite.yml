@@ -1,14 +1,15 @@
-name: CookRide invitation page
+name: CookRide public links
 
 on:
   pull_request:
     branches: [main]
     paths:
       - cookride/invite/**
-      - cookride/layout/img/logo.webp
+      - cookride/layout/**
       - cookride/beta/index.html
       - .well-known/apple-app-site-association
       - .github/tests/cookride-invite.test.cjs
+      - .github/tests/cookride-layout.test.cjs
       - .github/workflows/cookride-invite.yml
 
 permissions:
@@ -19,4 +20,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - run: node --test .github/tests/cookride-invite.test.cjs
+      - run: node --test .github/tests/cookride-invite.test.cjs .github/tests/cookride-layout.test.cjs

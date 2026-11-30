@@ -34,7 +34,11 @@
           "/cookride/invite/",
           "/cookride/invite/*",
           "/cookride/layout/",
-          "/cookride/layout/*"
+          "/cookride/layout/*",
+          "/CookedOut/invite/",
+          "/CookedOut/invite/*",
+          "/CookedOut/layout/",
+          "/CookedOut/layout/*"
         ]
       }
     ]

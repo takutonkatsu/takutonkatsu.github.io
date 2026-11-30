@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'sha256-7TGaEGEh30Bjrk/bDne/m60C3R/6WD9T07OifEAOjas='; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'sha256-GFphVLhWvkNBCfjUFlGmy14F+Vs4vYWRUECuDJjJcro='; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#5aaaf0">
@@ -56,7 +56,7 @@
 
     .actions { position: relative; z-index: 2; margin-top: clamp(20px, 4vw, 30px); display: grid; gap: 14px; justify-items: center; }
     .open { appearance: none; border: 3px solid var(--ink); border-radius: 999px; padding: .55em 2.2em .6em; background: linear-gradient(#ffe36a, #ffc93a); color: var(--ink); font: inherit; font-weight: 900; font-size: 1.3rem;
-      box-shadow: 0 6px 0 var(--ink), 0 14px 22px rgba(30, 20, 60, .3); cursor: pointer; }
+      box-shadow: 0 6px 0 var(--ink), 0 14px 22px rgba(30, 20, 60, .3); cursor: pointer; text-decoration: none; }
     .open:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ink); }
     #hint { width: min(30em, 100%); padding: .7em 1.1em; border-radius: 16px; background: #fff; border: 3px solid var(--ink); text-align: left; font-size: .95rem; }
     .store { display: inline-flex; align-items: center; gap: .8rem; padding: .55rem 1.6rem .55rem .65rem; border-radius: 999px; background: #2b1d14; color: #fff; text-decoration: none; border: 3px solid #fff;
@@ -94,8 +94,8 @@
     <div class="msg when-newer"><b>新しい設備が入った配置です。</b>アプリを更新してから、もう一度リンクを開いてください。</div>
 
     <div class="actions when-ok">
-      <button class="open" id="open" type="button" aria-controls="hint" aria-expanded="false">アプリで開く</button>
-      <p id="hint" hidden>クックライドを入れた端末で、届いたリンクをもう一度タップすると、アプリが開きます。開いたら、コピーしたい枠を選んでください。</p>
+      <a class="open" id="open" aria-describedby="hint">アプリで開く</a>
+      <p id="hint" hidden>LINE などのアプリ内で開かないときは、Safari でこのページを開いてから、もう一度「アプリで開く」を押してください。</p>
     </div>
     <div class="actions" style="display:grid">
       <!-- 公開の後：class の soon と aria-disabled を外し、href に App Store のアプリのページの URL を入れ、「近日公開」を「App Store で入手」に変える -->
@@ -199,10 +199,14 @@
     }
     board.setAttribute('aria-label', '厨房の配置の絵（横12ます・奥行き9ます）');
   }
-  show(read(location.hash));
+  var result = read(location.hash);
+  show(result);
   window.addEventListener('hashchange', function () { location.reload(); });
-  var open = $('open');
-  if (open) open.addEventListener('click', function () { $('hint').hidden = false; open.setAttribute('aria-expanded', 'true'); });
+  if (result.state === 'ok') {
+    var open = $('open');
+    open.href = 'cookride://layout/' + location.hash;
+    open.addEventListener('click', function () { $('hint').hidden = false; });
+  }
 })();</script>
 </body>
 </html>
