@@ -1,7 +1,7 @@
 [hidden] { display: none !important; }
 .sheet { margin-top: clamp(24px, 5vw, 44px); }
 main { padding-top: clamp(15px, 4vw, 26px); }
-video { display: block; width: 100%; height: auto; aspect-ratio: 480 / 220; background: #2b1d14; border-radius: 13px; }
+#overview .preview img, #overview .preview video { background: #2b1d14; border-radius: 13px; }
 .intro { margin-top: 1rem; }
 fieldset { margin: 1rem 0; padding: 0; border: 0; min-inline-size: 0; }
 legend { padding: 0 0 .45rem; }

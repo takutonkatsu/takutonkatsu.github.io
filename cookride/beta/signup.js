@@ -26,7 +26,6 @@ function showStep(step) {
   for (const section of [overview, guide, signup, registered]) {
     section.hidden = section !== step;
   }
-  if (step !== overview) overview.querySelector("video").pause();
   const focusTarget = step === overview ? start : step.querySelector("h2");
   focusTarget.focus({ preventScroll: true });
   window.scrollTo(0, 0);
