@@ -3,599 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="takutonkatsuの公式サイトです。TacticsとKankakuをテーマに、考える遊びと感じる遊びを小さなゲームにしています。">
+  <title>takutonkatsu｜ヘキサゴンとクックライドの作者サイト</title>
+  <meta name="description" content="takutonkatsu の公式サイトです。リアルタイム対戦ボールパズル「ヘキサゴン」と、協力料理アクション「クックライド（COOK RIDE!）」を紹介しています。">
+  <link rel="canonical" href="https://takutonkatsu.com/">
+  <meta name="theme-color" content="#f3f1ed">
+  <meta property="og:site_name" content="takutonkatsu">
   <meta property="og:url" content="https://takutonkatsu.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="takutonkatsu">
-  <meta property="og:description" content="考える遊びと、感じる遊び。その両方を小さなゲームに。">
-  <meta property="og:image" content="https://takutonkatsu.com/assets/takutonkatsu-icon.png">
-  <link rel="icon" type="image/png" href="./assets/takutonkatsu-icon.png">
-  <link rel="apple-touch-icon" href="./assets/takutonkatsu-icon.png">
-  <title>takutonkatsu</title>
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="takutonkatsu｜ヘキサゴンとクックライドの作者サイト">
+  <meta property="og:description" content="リアルタイム対戦ボールパズル「ヘキサゴン」と、協力料理アクション「クックライド（COOK RIDE!）」の作者サイトです。">
+  <meta property="og:image" content="https://takutonkatsu.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="takutonkatsu ヘキサゴンとクックライド">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/tk-icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/tk-icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/tk-icon-180.png">
   <style>
+    /* クックライドのカードだけで使う丸い書体。/cookride/ に置いてある物をそのまま読む */
+    @font-face { font-family: "CR Rounded"; font-weight: 900; font-display: swap; src: url(/cookride/font/mplus-rounded-black.woff) format("woff"); }
+    @font-face { font-family: "CR Rounded"; font-weight: 700; font-display: swap; src: url(/cookride/font/mplus-rounded-bold.woff) format("woff"); }
+
     :root {
-      color-scheme: dark;
-      --bg: #0b0b0c;
-      --ink: #f4f0e8;
-      --muted: #a7a099;
-      --line: rgba(244, 240, 232, .18);
-      --line-strong: rgba(244, 240, 232, .34);
-      --yellow: #f5c84b;
-      --red: #f35d68;
-      --green: #47d47d;
-      --blue: #5b7cff;
+      color-scheme: light;
+      --paper: #f3f1ed;
+      --ink: #15171d;
+      --body: #3c404a;
+      --muted: #5f6470;
+      --line: rgba(21, 23, 29, .14);
+      --wrap: 1120px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-width: 320px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-      line-height: 1.65;
+      background: var(--paper);
+      color: var(--body);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      line-break: strict;
     }
 
-    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-underline-offset: .2em; }
 
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
+    :focus-visible { outline: 3px solid #2f6bff; outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(var(--wrap), 100% - 32px); margin-inline: auto; }
+
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 50;
+      padding: 8px 14px; border-radius: 8px;
+      background: var(--ink); color: #fff; font-weight: 700; text-decoration: none;
     }
+    .skip:focus { top: 10px; }
 
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 20;
-      border-bottom: 1px solid rgba(244, 240, 232, .14);
-      background: rgba(11, 11, 12, .72);
-      backdrop-filter: blur(18px);
+    /* ---------- Header ---------- */
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .wrap {
+      min-height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-
-    .nav,
-    .section-inner {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .nav {
-      min-height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: .95rem;
-      font-weight: 900;
-      letter-spacing: .02em;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+      color: var(--ink); font-weight: 800; letter-spacing: .02em; text-decoration: none;
     }
-
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      object-fit: cover;
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .site-nav { display: flex; gap: 4px; }
+    .site-nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+      color: var(--muted); font-size: .92rem; font-weight: 700; text-decoration: none;
     }
+    .site-nav a:hover { color: var(--ink); }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 18px;
-    }
-
-    .tabs a {
-      color: var(--muted);
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .tabs a:hover,
-    .tabs a:focus-visible {
+    /* ---------- Intro ---------- */
+    .intro { padding: 44px 0 30px; }
+    .intro h1 {
       color: var(--ink);
-      outline: none;
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
+      font-weight: 900; line-height: 1.15; letter-spacing: -.01em;
     }
+    .intro p { margin-top: 12px; max-width: 34em; font-size: 1.02rem; }
 
-    .hero {
-      position: relative;
-      min-height: 86svh;
-      padding: 132px 0 76px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 18% 78%, rgba(91, 124, 255, .18), transparent 26rem),
-        linear-gradient(145deg, #0b0b0c 0%, #0c1324 58%, #07080b 100%);
-      display: grid;
-      align-items: end;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(90deg, rgba(11, 11, 12, .72) 0%, rgba(11, 11, 12, .16) 54%, rgba(11, 11, 12, .56) 100%),
-        linear-gradient(0deg, #0b0b0c 0%, rgba(11, 11, 12, 0) 46%, rgba(11, 11, 12, .42) 100%);
-    }
-
-    .hero-copy {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .home-mark {
-      width: clamp(76px, 10vw, 124px);
-      height: clamp(76px, 10vw, 124px);
-      margin-bottom: 26px;
-      border: 1px solid rgba(244, 240, 232, .18);
-      border-radius: 22px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .38);
-      object-fit: cover;
-    }
-
-    .kicker,
-    .section-label {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: .78rem;
-      font-weight: 900;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 980px;
-      font-size: 7.75rem;
-      line-height: .9;
-      letter-spacing: 0;
-    }
-
-    .lead {
-      margin: 28px 0 0;
-      max-width: 680px;
-      color: var(--ink);
-      font-size: 1.55rem;
-      font-weight: 850;
-      line-height: 1.6;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 36px;
-    }
-
-    .text-link,
-    .button {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--line-strong);
-      color: var(--ink);
-      font-size: .92rem;
-      font-weight: 900;
-      letter-spacing: .04em;
-      text-decoration: none;
-    }
-
-    .button {
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      padding: 0 16px;
-      background: rgba(244, 240, 232, .08);
-      gap: 10px;
-    }
-
-    .button-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      flex: 0 0 auto;
-      object-fit: cover;
-    }
-
-    .button.yellow {
-      border-color: rgba(245, 200, 75, .75);
-      background: var(--yellow);
-      color: #151108;
-    }
-
-    .button.light {
-      background: var(--ink);
-      color: #0b0b0c;
-    }
-
-    section {
-      border-bottom: 1px solid var(--line);
-      padding: 86px 0;
-    }
-
-    .mission-grid {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 4rem;
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
-    .mission-text {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.2rem;
-      font-weight: 760;
-    }
-
-    .meaning-list {
-      display: grid;
-      gap: 22px;
-    }
-
-    .meaning-item {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .meaning-letter {
-      color: var(--ink);
-      font-size: 3.2rem;
-      font-weight: 950;
-      line-height: .9;
-    }
-
-    .meaning-item strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 1.05rem;
-      font-weight: 950;
-      letter-spacing: .04em;
-    }
-
-    .meaning-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 720;
-    }
-
-    .games {
-      display: grid;
-      gap: 0;
-      border-top: 1px solid var(--line);
-    }
+    /* ---------- Games ---------- */
+    .games { display: grid; gap: 20px; padding-bottom: 56px; }
 
     .game {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      gap: 44px;
-      align-items: center;
-      padding: 56px 0;
-      border-bottom: 1px solid var(--line);
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      border-radius: 24px;
+      isolation: isolate;
     }
-
     .game-media {
+      position: relative;
+      height: clamp(250px, 68vw, 320px);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .game-body { display: flex; flex-direction: column; padding: 22px 20px 24px; }
+    .game-head { display: flex; align-items: center; gap: 14px; }
+    .game-head img { width: 60px; height: 60px; flex: none; }
+    .game-kind { font-size: .84rem; font-weight: 800; line-height: 1.5; }
+    .game h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); font-weight: 900; line-height: 1.25; }
+    .game-desc { margin-top: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chips li { font-size: .84rem; font-weight: 700; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 24px; border-radius: 999px;
+      font-size: 1rem; font-weight: 800; line-height: 1.2; text-decoration: none;
+      transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    /* --- ヘキサゴン：暗い背景に赤と青の光 --- */
+    .hexagon {
+      background:
+        radial-gradient(34rem 22rem at 0% 0%, rgba(255, 70, 90, .3), transparent 64%),
+        radial-gradient(38rem 26rem at 100% 34%, rgba(52, 140, 255, .34), transparent 64%),
+        #090c13;
+      color: #d5dbe6;
+    }
+    .hexagon::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145.5' viewBox='0 0 84 145.5'%3E%3Cpath d='M42 0l42 24.25v48.5L42 97 0 72.75v-48.5zM0 121.25L42 97l42 24.25V145.5M0 121.25V145.5' fill='none' stroke='%239fb8ff' stroke-opacity='.11' stroke-width='1.2'/%3E%3C/svg%3E") center top / 84px 145.5px;
+      -webkit-mask: linear-gradient(180deg, #000 0%, transparent 78%);
+      mask: linear-gradient(180deg, #000 0%, transparent 78%);
+    }
+    .hexagon .game-media { align-items: flex-start; overflow: hidden; -webkit-mask: linear-gradient(180deg, #000 78%, transparent 100%); mask: linear-gradient(180deg, #000 78%, transparent 100%); }
+    .phones { position: relative; width: 250px; margin-top: 30px; padding-right: 62px; }
+    .phone {
       overflow: hidden;
-      border-radius: 8px;
-      background: #111;
+      border: 2px solid rgba(190, 210, 255, .32);
+      border-radius: 12.5% / 5.8%;
+      background: #0d0f15;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+      aspect-ratio: 1320 / 2868;
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; }
+    .phone.back { position: absolute; right: 0; top: 9%; width: 58%; opacity: .9; }
+    .phone.front { position: relative; z-index: 1; }
+    .hexagon .game-head img { border-radius: 14px; }
+    .hexagon .game-kind { color: #3fd8f4; letter-spacing: .08em; }
+    .hexagon h3 { color: #f3f5f9; letter-spacing: .02em; }
+    .hexagon .chips li {
+      padding: 2px 11px; border: 1px solid rgba(160, 180, 220, .38); border-radius: 6px;
+      background: rgba(255, 255, 255, .04); color: #f3f5f9;
+    }
+    .hexagon .btn { background: linear-gradient(180deg, #5fe4fb, #1fb4e2); color: #04121a; }
+    .hexagon .btn.ghost { border: 1px solid rgba(160, 180, 220, .38); background: rgba(255, 255, 255, .05); color: #f3f5f9; }
+    .hexagon :focus-visible { outline-color: #f7cd55; }
+
+    /* --- クックライド：明るい暖色。色は /cookride/ のトップと同じ値 --- */
+    .cookride {
+      background: radial-gradient(120% 90% at 50% 26%, #ffc27a, #ffa63a 55%, #e58f2e);
+      color: #4a260c;
+      font-family: "CR Rounded", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-weight: 700;
+    }
+    .cookride::before {
+      content: ""; position: absolute; left: 50%; top: 150px; z-index: -1; pointer-events: none;
+      width: 1400px; height: 1400px; margin: -700px 0 0 -700px;
+      background: repeating-conic-gradient(rgba(255, 255, 255, .17) 0 6deg, rgba(255, 255, 255, 0) 6deg 12deg);
+      -webkit-mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 22%, transparent 46%);
+      mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 22%, transparent 46%);
+    }
+    .cookride .game-media { flex-direction: column; padding: 18px 16px 0; }
+    .cr-logo { width: min(270px, 68%); filter: drop-shadow(0 8px 8px rgba(80, 36, 0, .3)); }
+    .cr-frame {
+      width: min(330px, 84%); margin-top: -10px; padding: 5px; border-radius: 16px;
+      background: #fff; rotate: -1deg; box-shadow: 0 12px 26px rgba(74, 38, 12, .3);
+    }
+    .cr-frame img { width: 100%; border-radius: 11px; background: #2b1d14; }
+    .cookride .game-body { margin: 16px 12px 12px; padding: 18px 16px 18px; border-radius: 20px; background: rgba(255, 248, 236, .95); }
+    .cookride .game-head img { border-radius: 15px; }
+    .cookride .game-kind { color: #a51c1f; }
+    .cookride h3 { font-weight: 900; font-size: clamp(1.3rem, 5.2vw, 1.5rem); }
+    .cookride h3 span, .cookride .game-kind span { display: inline-block; }
+    .cookride .chips li { padding: .05em .9em; border: 2px solid #4a260c; border-radius: 999px; background: #fff8ec; }
+    .cookride .btn { border: 3px solid #4a260c; background: #e23535; color: #fff; font-weight: 900; font-size: 1.2rem; box-shadow: 0 4px 0 rgba(74, 38, 12, .28); }
+    .cookride :focus-visible { outline-color: #4a260c; }
+
+    /* ---------- More / Contact ---------- */
+    .section { padding: 40px 0; border-top: 1px solid var(--line); }
+    .section h2 { color: var(--ink); font-size: 1.3rem; font-weight: 900; line-height: 1.4; }
+    .section p { margin-top: 8px; max-width: 36em; }
+    .row { display: grid; gap: 18px; align-items: center; }
+    .more-link {
+      display: flex; align-items: center; gap: 14px; min-height: 64px;
+      padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(255, 255, 255, .6); color: var(--ink); text-decoration: none;
+    }
+    .more-link:hover { background: #fff; }
+    .more-link img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+    .more-link strong { display: block; font-weight: 800; line-height: 1.4; }
+    .more-link span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .btn.plain { background: var(--ink); color: #fff; justify-self: start; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: .88rem; }
+
+    @media (min-width: 860px) {
+      .intro { padding: 64px 0 40px; }
+      .games { grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 72px; }
+      .game-media { height: 340px; }
+      .game-body { padding: 26px 28px 30px; }
+      .phones { width: 270px; }
+      .cr-logo { width: 300px; }
+      .cr-frame { width: 380px; }
+      .cookride .game-body { margin: 16px 16px 16px; padding: 22px 24px 24px; }
+      .row { grid-template-columns: 1fr auto; gap: 32px; }
+      .more-link { min-width: 340px; }
     }
 
-    .game-media img {
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-
-    .game:not(.retina) .game-media img {
-      object-fit: contain;
-      background: #101114;
-    }
-
-    .game.retina .game-media img {
-      object-fit: contain;
-      padding: 28px;
-      background: #101114;
-    }
-
-    .game-title-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .game-title-row img {
-      width: 54px;
-      height: 54px;
-      border-radius: 8px;
-    }
-
-    h3 {
-      margin: 0;
-      font-size: 4.25rem;
-      line-height: .95;
-      letter-spacing: 0;
-    }
-
-    .tagline {
-      margin: 0 0 20px;
-      font-size: 1.45rem;
-      font-weight: 900;
-      line-height: 1.45;
-    }
-
-    .desc {
-      margin: 0;
-      max-width: 600px;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 720;
-    }
-
-    .game-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .rgb {
-      display: inline-grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: 72px;
-      height: 6px;
-      border-radius: 999px;
-      overflow: hidden;
-      vertical-align: middle;
-      margin-left: 10px;
-    }
-
-    .rgb span:nth-child(1) { background: var(--red); }
-    .rgb span:nth-child(2) { background: var(--green); }
-    .rgb span:nth-child(3) { background: var(--blue); }
-
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      align-items: end;
-    }
-
-    .contact p {
-      margin: 14px 0 0;
-      max-width: 620px;
-      color: var(--muted);
-      font-weight: 730;
-    }
-
-    footer {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: .82rem;
-      font-weight: 720;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    @media (max-width: 900px) {
-      h1 {
-        font-size: 5.35rem;
-      }
-
-      h2,
-      h3 {
-        font-size: 3rem;
-      }
-
-      .mission-grid,
-      .game,
-      .contact {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 14px 0;
-      }
-
-      .tabs {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 14px;
-      }
-
-      .hero {
-        min-height: 82svh;
-        padding-top: 150px;
-      }
-
-      .home-mark {
-        width: 76px;
-        height: 76px;
-        margin-bottom: 20px;
-        border-radius: 16px;
-      }
-
-      h1 {
-        font-size: 3.75rem;
-      }
-
-      h2,
-      h3 {
-        font-size: 2.35rem;
-      }
-
-      .lead,
-      .tagline {
-        font-size: 1.12rem;
-      }
-
-      .meaning-item {
-        grid-template-columns: 48px minmax(0, 1fr);
-        gap: 16px;
-      }
-
-      .meaning-letter {
-        font-size: 2.4rem;
-      }
-
-      section {
-        padding: 62px 0;
-      }
-
-      .button,
-      .text-link {
-        width: 100%;
-      }
-
-      footer {
-        flex-direction: column;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">本文へ移動</a>
+
   <header class="site-header">
-    <nav class="nav" aria-label="サイト内ナビゲーション">
+    <div class="wrap">
       <a class="brand" href="/">
-        <img src="./assets/takutonkatsu-icon.png" alt="">
-        <span>takutonkatsu</span>
+        <img src="./assets/tk-icon-192.png" alt="" width="30" height="30">
+        takutonkatsu
       </a>
-      <div class="tabs">
-        <a href="#concept">Concept</a>
-        <a href="#games">Games</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="#games">ゲーム</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" aria-label="takutonkatsu">
-      <div class="hero-copy">
-        <img class="home-mark" src="./assets/takutonkatsu-icon.png" alt="">
-        <p class="kicker">Tactics / Kankaku</p>
-        <h1>takutonkatsu</h1>
-        <p class="lead">考える遊びと、感じる遊び。その両方を小さなゲームに。</p>
-        <div class="hero-links">
-          <a class="button yellow" href="/Hexagon/"><img class="button-icon" src="./assets/hexagon-icon.png" alt="">Hexagonを見る</a>
-          <a class="button light" href="/Retina/"><img class="button-icon" src="./assets/retina-icon.png" alt="">Retinaで遊ぶ</a>
-        </div>
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <h1 id="intro-title">takutonkatsu</h1>
+        <p>ゲームを作っている個人ブランドです。2つのゲームを紹介します。</p>
       </div>
     </section>
 
-    <section id="concept" aria-labelledby="concept-title">
-      <div class="section-inner mission-grid">
-        <div>
-          <p class="section-label">Concept</p>
-          <h2 id="concept-title">TacticsとKankaku。</h2>
-        </div>
-        <div class="meaning-list" aria-label="TK monogramの意味">
-          <div class="meaning-item">
-            <span class="meaning-letter">T</span>
-            <div>
-              <strong>Tactics</strong>
-              <p>一手を選び、盤面を読み、次の展開を考える遊び。</p>
+    <section id="games" aria-label="ゲーム">
+      <div class="wrap games">
+        <article class="game hexagon" aria-labelledby="hexagon-title">
+          <div class="game-media">
+            <div class="phones">
+              <div class="phone back">
+                <img src="./assets/hexagon-screen-formation-400.webp" alt="" width="400" height="869">
+              </div>
+              <div class="phone front">
+                <img src="./assets/hexagon-screen-ranked-400.webp" srcset="./assets/hexagon-screen-ranked-400.webp 400w, ./assets/hexagon-screen-ranked-720.webp 720w" sizes="210px" alt="ヘキサゴンの対戦中の画面。上に相手、下に自分の盤面が並び、色とりどりのボールが積まれている" width="720" height="1564">
+              </div>
             </div>
           </div>
-          <div class="meaning-item">
-            <span class="meaning-letter">K</span>
-            <div>
-              <strong>Kankaku</strong>
-              <p>色、タイミング、違和感、手触りを感じ取る遊び。</p>
+          <div class="game-body">
+            <div class="game-head">
+              <img src="./assets/hexagon-icon-192.webp" alt="" width="60" height="60">
+              <div>
+                <p class="game-kind">リアルタイム対戦ボールパズル</p>
+                <h3 id="hexagon-title">ヘキサゴン</h3>
+              </div>
+            </div>
+            <p class="game-desc">同じ色のボールを6つつなげて消す、リアルタイム対戦パズル。ランク戦、デイリーチャレンジ、フレンド対戦で腕を競えます。</p>
+            <ul class="chips">
+              <li>iPhone・iPad</li>
+              <li>無料（広告・アプリ内課金あり）</li>
+              <li>1対1のオンライン対戦</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="https://apps.apple.com/jp/app/id6766177240">App Store で入手</a>
+              <a class="btn ghost" href="/Hexagon/">公式サイトを見る</a>
             </div>
           </div>
-          <p class="mission-text">takutonkatsuは、その両方を小さなゲームにする個人ブランドです。</p>
-        </div>
+        </article>
+
+        <article class="game cookride" aria-labelledby="cookride-title">
+          <div class="game-media">
+            <img class="cr-logo" src="/cookride/img/logo.webp" alt="" width="1100" height="404">
+            <div class="cr-frame">
+              <img src="/cookride/img/poster.jpg" alt="クックライドの画面。動物の料理人たちが厨房で料理を作っている" width="1280" height="590">
+            </div>
+          </div>
+          <div class="game-body">
+            <div class="game-head">
+              <img src="/cookride/img/icon.png" alt="" width="60" height="60">
+              <div>
+                <p class="game-kind"><span>みんなで作って届ける</span><wbr><span>協力料理アクション</span></p>
+                <h3 id="cookride-title"><span>クックライド</span><wbr><span>（COOK RIDE!）</span></h3>
+              </div>
+            </div>
+            <p class="game-desc">切って、焼いて、盛りつけて、バイクで街へお届け。ひとりでも、4人の協力でも遊べる料理アクションです。</p>
+            <ul class="chips">
+              <li>iPhone・iPad</li>
+              <li>基本無料</li>
+              <li>1〜4人</li>
+              <li>オンライン協力</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="/cookride/">サイトを見る</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="games" aria-labelledby="games-title">
-      <div class="section-inner">
-        <p class="section-label">Games</p>
-        <h2 id="games-title">公開中のゲーム</h2>
-        <div class="games">
-          <article class="game">
-            <div class="game-media">
-              <img src="./assets/hexagon-feature.png" alt="Hexagonのキービジュアル">
-            </div>
-            <div>
-              <div class="game-title-row">
-                <img src="./assets/hexagon-icon.png" alt="">
-                <h3>Hexagon</h3>
-              </div>
-              <p class="tagline">Tactics: リアルタイム対戦ボールパズル</p>
-              <p class="desc">同じ色を6つつなげて消す対戦ゲーム。連鎖を狙い、盤面を整え、相手より先に勝利をつかみます。</p>
-              <div class="game-actions">
-                <a class="button yellow" href="/Hexagon/">公式サイトを見る</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="game retina">
-            <div class="game-media">
-              <img src="./assets/retina-share.png" alt="Retinaのゲーム画面">
-            </div>
-            <div>
-              <div class="game-title-row">
-                <img src="./assets/retina-icon.png" alt="">
-                <h3>Retina</h3>
-              </div>
-              <p class="tagline">Kankaku: RGB色彩感覚ゲーム <span class="rgb" aria-hidden="true"><span></span><span></span><span></span></span></p>
-              <p class="desc">表示された色のRGB値を推測し、色を見る精度を試すゲーム。Webブラウザからすぐに遊べます。</p>
-              <div class="game-actions">
-                <a class="button light" href="/Retina/">今すぐ遊ぶ</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="section-inner contact">
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap row">
         <div>
-          <p class="section-label">Contact</p>
+          <h2 id="more-title">そのほか</h2>
+          <p>ブラウザですぐに遊べる、小さなゲームもあります。</p>
+        </div>
+        <a class="more-link" href="/Retina/">
+          <img src="./assets/retina-icon.png" alt="" width="44" height="44" loading="lazy">
+          <div>
+            <strong>Retina</strong>
+            <span>表示された色のRGB値を当てる、色彩感覚ゲーム</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap row">
+        <div>
           <h2 id="contact-title">お問い合わせ</h2>
-          <p>ゲームやサイトについての連絡はこちらからお願いします。</p>
+          <p>ゲームやサイトについての連絡は、メールでお願いします。</p>
         </div>
-        <a class="button yellow" href="mailto:takutonkatsu.dev@gmail.com?subject=takutonkatsu%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールを送る</a>
+        <a class="btn plain" href="mailto:takutonkatsu.dev@gmail.com?subject=takutonkatsu%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールを送る</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Takutonkatsu</span>
-    <span>Tactics / Kankaku</span>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 Takutonkatsu</div>
   </footer>
 </body>
 </html>
