@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-P9VMEzhXyAEwok0VcMByiW4d71Uqppn7mNSHGt3NouM='; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffb23f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://takutonkatsu.com/cookride/friend/">
+  <meta property="og:title" content="クックライド（COOK RIDE!）フレンドの招待">
+  <meta property="og:description" content="アプリで開く招待リンクです">
+  <title>フレンドの招待｜クックライド（COOK RIDE!）</title>
+  <style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; padding: 28px 16px 36px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 25%, #ffda90, #ffb23f 64%, #fba83c); color: #4a260c; font: 700 16px/1.6 -apple-system, "Hiragino Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+main { width: min(390px, 100%); text-align: center; }
+.logo { display: block; width: min(216px, 70%); height: auto; margin: 0 auto 20px; filter: drop-shadow(0 5px 3px #4a260c42); }
+.card { border-radius: 26px; padding: 24px 20px 22px; background: #fff8ec; box-shadow: 0 7px 0 #73421338, 0 12px 30px #7e3b1c27; }
+h1 { margin: 0; font-size: clamp(1.15rem, 5vw, 1.45rem); line-height: 1.4; }
+.action { display: block; padding: 12px 8px; border-radius: 999px; font-size: 1.0625rem; font-weight: 800; text-decoration: none; }
+.open { margin-top: 18px; border: 2px solid #4a260c; box-shadow: 0 4px 0 #4a260c; background: linear-gradient(#ffe574, #ffc93a); color: #4a260c; }
+.install { margin: 26px 0 7px; font-size: .9rem; }
+.install-link { background: #4a260c; color: #fff8ec; }
+.help { margin: 12px 0 0; font-size: .83rem; color: #654933; }
+[hidden] { display: none !important; }
+.missing { margin: 16px 0 0; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../layout/img/logo.webp" width="700" height="257" alt="クックライド（COOK RIDE!）">
+    <section class="card" aria-labelledby="heading">
+      <h1 id="heading">フレンドの招待</h1>
+      <div id="invitation" hidden>
+        <a class="action open" id="open-app">アプリで開く</a>
+      </div>
+      <p class="missing" id="missing-invitation">招待リンクを開けません。送った人にもう一度リンクを送ってもらってください。</p>
+      <p class="install">アプリをまだ入れていない方へ</p>
+      <a class="action install-link" href="https://apps.apple.com/jp/app/id6836638893">App Store で入手</a>
+      <p class="help">アプリを入れたら、このページに戻って「アプリで開く」を押してください。届いたリンクを開き直すか、もう一度QRを読んでも開けます。</p>
+    </section>
+  </main>
+  <script>(function () {
+  "use strict";
+
+  function showInvitation() {
+    const hash = location.hash;
+    const valid = /^#t=[0-9a-f]{32}$/.test(hash) && hash.length === 35;
+    const open = document.getElementById("open-app");
+    if (valid) open.href = "cookride://friend/" + hash;
+    else open.removeAttribute("href");
+    document.getElementById("invitation").hidden = !valid;
+    document.getElementById("missing-invitation").hidden = valid;
+  }
+
+  showInvitation();
+  window.addEventListener("hashchange", showInvitation);
+})();</script>
+</body>
+</html>
