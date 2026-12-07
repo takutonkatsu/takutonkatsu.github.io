@@ -56,6 +56,7 @@ test('スクリプトのハッシュと公開アプリの関連付けが一致�
   for (const build of [app, deviceTest]) {
     for (const prefix of ['/cookride', '/CookedOut']) {
       for (const route of ['invite', 'layout']) {
+        if (prefix === '/cookride') assert.ok(build.paths.includes(prefix + '/' + route));
         assert.ok(build.paths.includes(prefix + '/' + route + '/'));
         assert.ok(build.paths.includes(prefix + '/' + route + '/*'));
       }
