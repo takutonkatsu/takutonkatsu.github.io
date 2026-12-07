@@ -40,6 +40,7 @@ test('the page links to the store, keeps fragments private and claims the correc
   const domains = JSON.parse(readFileSync('.well-known/apple-app-site-association', 'utf8'));
   for (const bundle of ['.com.takutonkatsu.cookride', '.com.cookedout.development.devicetest']) {
     const app = domains.applinks.details.find(entry => entry.appID.endsWith(bundle));
+    assert.ok(app.paths.includes('/cookride/friend'));
     assert.ok(app.paths.includes('/cookride/friend/'));
     assert.ok(app.paths.includes('/cookride/friend/*'));
   }
