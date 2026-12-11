@@ -51,13 +51,8 @@
     .tagline span { display: inline-block; }
     .chips { list-style: none; margin: clamp(12px, 2vw, 20px) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .chips li { padding: .1em .95em; border-radius: 999px; background: var(--cream); border: 3px solid var(--ink); font-size: clamp(.82rem, 2.6vw, 1rem); box-shadow: 0 4px 0 rgba(74, 38, 12, .28); }
-    .store { display: inline-flex; align-items: center; gap: .8rem; margin-top: clamp(18px, 3vw, 28px); padding: .6rem 1.7rem .6rem .7rem; border-radius: 999px; background: #2b1d14; color: #fff;
-      text-decoration: none; border: 3px solid #fff; box-shadow: 0 7px 0 rgba(43, 29, 20, .4), 0 16px 26px rgba(80, 36, 0, .3); }
-    .store img { width: 52px; height: 52px; border-radius: 13px; }
-    .store span { text-align: left; line-height: 1.35; }
-    .store small { display: block; font-size: .78rem; opacity: .85; }
-    .store b { font-weight: 900; font-size: 1.25rem; }
-    .store.soon { cursor: default; }
+    .store-download { display: inline-block; margin-top: clamp(18px, 3vw, 28px); }
+    .store-download img { display: block; width: 174px; height: auto; }
     .hero .stage { margin-top: clamp(64px, 11vw, 96px); }
     .bubble { position: absolute; z-index: 3; left: 1%; top: -19%; padding: .5em 1em .55em; border-radius: 50%/46%; background: #fff; border: 4px solid var(--ink); font-weight: 900; line-height: 1.25;
       font-size: clamp(.8rem, 2.1vw, 1.25rem); color: var(--ink); rotate: -6deg; box-shadow: 0 5px 0 rgba(74, 38, 12, .25); }
@@ -153,9 +148,8 @@
       <li>1〜4人</li>
       <li>オンライン協力</li>
     </ul>
-    <a class="store soon" aria-disabled="true">
-      <img src="img/icon.png" width="256" height="256" alt="">
-      <span><small>App Store で配信します</small><b>近日公開</b></span>
+    <a class="store-download" href="https://apps.apple.com/jp/app/id6836638893">
+      <img src="img/app-store-badge-ja.svg" width="109" height="40" alt="App Storeからダウンロード">
     </a>
     <div class="stage">
       <p class="bubble" aria-hidden="true">ひとりでも<em>楽しいよ！</em></p>
@@ -326,9 +320,8 @@
   <div class="wrap">
     <img class="icon" src="img/icon.png" width="256" height="256" alt="クックライドのアイコン" loading="lazy">
     <p class="tagline"><span>作って、乗って、</span><wbr><span>届けよう！</span></p>
-    <a class="store soon" aria-disabled="true">
-      <img src="img/icon.png" width="256" height="256" alt="">
-      <span><small>App Store で配信します</small><b>近日公開</b></span>
+    <a class="store-download" href="https://apps.apple.com/jp/app/id6836638893">
+      <img src="img/app-store-badge-ja.svg" width="109" height="40" alt="App Storeからダウンロード">
     </a>
     <div class="trio" aria-hidden="true">
       <img src="img/chef-panda.webp" width="493" height="760" alt="" loading="lazy">
