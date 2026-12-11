@@ -153,7 +153,7 @@
       <li>1〜4人</li>
       <li>オンライン協力</li>
     </ul>
-    <!-- 公開の後：class の soon と aria-disabled を外し、href に App Store のアプリのページの URL を入れ、「近日公開」を「App Store で入手」に変える（下の案内の同じ欄も） -->
+    <!-- 公開日の App Store 案内の下書きは項目365のPRを参照。ページ下部の案内も同時に切り替える。 -->
     <a class="store soon" aria-disabled="true">
       <img src="img/icon.png" width="256" height="256" alt="">
       <span><small>App Store で配信します</small><b>近日公開</b></span>
@@ -225,7 +225,7 @@
     </div>
     <h2 class="ribbon"><span>自分だけの厨房を作ろう！</span></h2>
     <p class="pill">設備をそろえて、好きに並べる</p>
-    <p class="desc">本店の厨房に、設備を好きに並べて営業。売り上げで設備をそろえて、店のランクを上げていきます。よくできた配置は、リンクで友達に見せられます。</p>
+    <p class="desc">本店の厨房に、設備を好きに並べて営業。売り上げで設備をそろえて、腕前を上げていきます。よくできた配置は、リンクで友達に見せられます。</p>
   </div>
 </section>
 <section class="band feat r" style="--c:#aa82e6">
@@ -302,13 +302,16 @@
 </section>
 <section class="band feat r" style="--c:#5078d7">
   <div class="wrap">
-    <div class="stage reveal">
-      <img class="chef" src="img/chef-bear.webp" width="476" height="760" alt="" loading="lazy">
-      <div class="frame"><img src="img/screen-season-1600.webp" srcset="img/screen-season-880.webp 880w, img/screen-season-1600.webp 1600w" sizes="(min-width: 1100px) 840px, (min-width: 720px) 76vw, 92vw" width="1600" height="736" alt="シーズン営業の今月の課題が並んでいる画面" loading="lazy"></div>
-    </div>
-    <h2 class="ribbon"><span>毎月、新しい4つの課題！</span></h2>
-    <p class="pill">シーズンで腕だめし</p>
-    <p class="desc">月ごとの課題に、自分の店の設備と配置で挑戦。週ごとに新しい課題が開きます。</p>
+    <!-- フレンド画像の用意ができたら template の中身をこの位置に展開する。 -->
+    <template id="friend-feature-image">
+      <div class="stage reveal">
+        <img class="chef" src="img/chef-bear.webp" width="476" height="760" alt="" loading="lazy">
+        <div class="frame"><img src="img/screen-friends-1600.webp" srcset="img/screen-friends-880.webp 880w, img/screen-friends-1600.webp 1600w" sizes="(min-width: 1100px) 840px, (min-width: 720px) 76vw, 92vw" width="1600" height="736" alt="フレンドの厨房の配置を見ている画面" loading="lazy"></div>
+      </div>
+    </template>
+    <h2 class="ribbon"><span>フレンドの厨房をのぞいてみよう！</span></h2>
+    <p class="pill">招待リンクやコードでフレンドに</p>
+    <p class="desc">フレンドが作った厨房の配置を見て、自分の店づくりの参考に。いっしょに遊びたいときは、フレンドを協力プレイに誘えます。</p>
   </div>
 </section>
 <section class="band feat l" style="--c:#3cbe96">
