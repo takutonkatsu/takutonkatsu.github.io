@@ -13,10 +13,13 @@
       {
         "appID": "VDL978W2MR.com.takutonkatsu.cookride",
         "paths": [
+          "/cookride/friend",
           "/cookride/friend/",
           "/cookride/friend/*",
+          "/cookride/invite",
           "/cookride/invite/",
           "/cookride/invite/*",
+          "/cookride/layout",
           "/cookride/layout/",
           "/cookride/layout/*",
           "/CookedOut/invite/",
@@ -37,10 +40,13 @@
       {
         "appID": "VDL978W2MR.com.cookedout.development.devicetest",
         "paths": [
+          "/cookride/friend",
           "/cookride/friend/",
           "/cookride/friend/*",
+          "/cookride/invite",
           "/cookride/invite/",
           "/cookride/invite/*",
+          "/cookride/layout",
           "/cookride/layout/",
           "/cookride/layout/*",
           "/CookedOut/invite/",

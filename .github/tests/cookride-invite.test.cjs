@@ -88,5 +88,6 @@ test('the script hash matches its CSP and the production app claims the invitati
   assert.ok(page.includes("script-src 'sha256-" + digest + "'"));
   const domains = JSON.parse(readFileSync('.well-known/apple-app-site-association', 'utf8'));
   const app = domains.applinks.details.find(entry => entry.appID.endsWith('.com.takutonkatsu.cookride'));
+  assert.ok(app.paths.includes('/cookride/invite'));
   assert.ok(app.paths.includes('/cookride/invite/'));
 });
